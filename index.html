@@ -11,7 +11,9 @@
 <title>一路生花 · 2026 教师年度报告</title>
 <style>
 * {box-sizing:border-box}
-:root {font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:white}
+:root {
+  --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:white}
 body {margin:0;background:#c6ebf9;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
 button,a {color:inherit;background:transparent;border:none;cursor:pointer;padding:0;font:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button:active,a:active {opacity:.76}
@@ -20,7 +22,6 @@ button:focus-visible,a:focus-visible {outline:2px solid #ffd55c;outline-offset:3
 .sr {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .backdrop {position:fixed;inset:-12%;background-size:cover;background-position:50% 54%;filter:blur(55px);opacity:.38;transition:background-image .8s}
 #book {
-  --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
   --safe:max(4.9cqw, env(safe-area-inset-top));
   --foot:max(3.4cqh,env(safe-area-inset-bottom));
   position:relative;isolation:isolate;container-type:size;overflow:hidden;
@@ -33,6 +34,8 @@ button:focus-visible,a:focus-visible {outline:2px solid #ffd55c;outline-offset:3
   .backdrop {display:none}
 }
 #pages,.page,.photo,.shade,.particles {position:absolute;inset:0;overflow:hidden}
+/* 翻页由 transform 控制，聚焦按钮时避免浏览器滚动整本报告。 */
+#pages,.page {overflow:clip}
 .page {background:var(--paper);transform:translateY(100%);contain:paint}
 .page.active {transform:translateY(0)}
 .photo {width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -47,9 +50,8 @@ button:focus-visible,a:focus-visible {outline:2px solid #ffd55c;outline-offset:3
 header,footer {position:absolute;z-index:3;left:0;right:0;display:flex;align-items:center;pointer-events:none}
 header {top:max(3.7cqw, env(safe-area-inset-top));justify-content:flex-end;padding:0 4.7cqw;color:var(--ink,white);transition:color .35s;gap:15px}
 header button,footer button {pointer-events:auto}
-#music,#shareTop {width:clamp(27px,7.15cqw,32px);aspect-ratio:1;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;background:#fff1;position:relative}
-#music:before,#shareTop:before {content:"";position:absolute;inset:-7px}
-#shareTop svg {width:58%}
+#music {width:clamp(27px,7.15cqw,32px);aspect-ratio:1;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;background:#fff1;position:relative}
+#music:before {content:"";position:absolute;inset:-7px}
 #music svg {width:64%}
 .bars,#music[aria-pressed=true] svg {display:none}
 #music[aria-pressed=true] .bars {display:flex;align-items:center;gap:.68cqw}
@@ -75,6 +77,8 @@ footer {bottom:var(--foot);justify-content:center}
 .page.first {--paper:#ffefcf;--accent:#ae5915;--ink:#553a28}
 .page.prepare {--paper:#e4f8ef;--accent:#13866e;--ink:#124d4e}
 .page.interact {--paper:#dbf3ff;--accent:#097db9;--ink:#13416b}
+.page.night {--paper:#102456;--accent:#ffdc93;--ink:#fff6df}
+.night .stat.date time {font-size:10.5cqw}
 .page.grade {--paper:#192c67;--accent:#ffda80;--ink:#fff6e2}
 .page.support {--paper:#fff0cf;--accent:#b45b17;--ink:#653b22}
 .page.year {--paper:#ffe7dc;--accent:#b64d48;--ink:#643443}
@@ -90,7 +94,34 @@ h2,p {margin:0}
 .stat.date time {margin-left:1cqw;font:italic 8.2cqw Georgia,serif}
 .story p,.award-copy p {font-size:3.88cqw;letter-spacing:.035em;line-height:1.98;text-wrap:balance}
 .story p b {font-size:1.16em;line-height:1;color:var(--accent);font-weight:650}
-.cutoff {position:absolute;bottom:calc(var(--foot) + 1.25cqh);left:5cqw;font-size:3cqw;color:white;text-shadow:0 1px 5px #082337}
+.with-resources .story-copy {top:max(9.6cqh,calc(var(--safe) + 11cqw));isolation:isolate}
+.with-resources .stat {margin:1.35cqh auto}
+.with-resources .photo {height:56%;object-position:50% 62%}
+.with-resources .story-copy::before {
+  content:"";position:absolute;inset:auto 0 -8cqh;height:24cqh;z-index:-1;
+  background:linear-gradient(transparent,var(--paper) 32% 67%,transparent);
+}
+.resource-detail {width:76cqw;margin:1.7cqh auto 0;font-size:3.55cqw}
+.resource-caption {margin-bottom:1cqh}
+.resource-bar {display:flex;gap:2px;height:1.5cqw;border-radius:1cqw;overflow:hidden;margin-bottom:1.65cqh}
+.resource-list {
+  display:flex;flex-wrap:wrap;justify-content:center;gap:1.15cqh 4cqw;
+  list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums;
+}
+.resource-list li {display:flex;align-items:center;width:22.6cqw;gap:1.2cqw;white-space:nowrap}
+.resource-list i {width:2.25cqw;height:2.25cqw;border-radius:.45cqw;flex:none}
+.resource-list b {margin-left:auto;font-weight:600}
+.resource-list:has(li:nth-child(4):last-child) li {width:29cqw}
+.resource-list.wide-counts li {width:32cqw}
+@container (min-aspect-ratio: 51/100) {
+  .with-resources .photo {height:52%}
+  .with-resources .stat {margin:1cqh auto}
+  .resource-detail {margin-top:1.1cqh}
+}
+@container (min-aspect-ratio: 65/100) {
+  .with-resources .photo {height:44%}
+  .resource-detail {font-size:3.2cqw}
+}
 .award .shade {background:linear-gradient(transparent 78%,#072453a6)}
 .award-copy {top:max(9.3cqh,calc(env(safe-area-inset-top) + 9cqw))}
 .award-copy .recipient {font:500 4.8cqw var(--serif);letter-spacing:.12em}
@@ -101,7 +132,7 @@ h2,p {margin:0}
 .award[data-scene=seasons],.award[data-scene=balloons] {background:linear-gradient(#051562,#2543ab,#10184b)}
 .award[data-scene=light] {background:linear-gradient(#002371,#0257aa,#052642)}
 .award:not([data-scene=award]) .photo {height:min(100%,201.3cqw)}
-.award[data-scene=library] .shade {background:linear-gradient(transparent 18%,#00263b9e 35%,transparent 48%,transparent 71%,#061731e0)}
+.award[data-scene=library] .shade {background:linear-gradient(transparent 18%,#00263bb8 39%,transparent 51%,transparent 71%,#061731e0)}
 .award-copy p {color:#fffdf3;text-shadow:0 1px 5px #00162fba}
 #actions {display:flex;flex-direction:column;align-items:center;gap:1cqh}
 .options {display:flex;gap:3cqw}
@@ -112,15 +143,6 @@ h2,p {margin:0}
 #shuffle[hidden]+#save {width:54cqw}
 #again {font-size:3.6cqw;padding:.7cqh 4cqw;letter-spacing:.1em}
 #notice {position:absolute;bottom:16%;left:50%;transform:translateX(-50%);background:#143557dd;color:white;font-size:3.6cqw;padding:2cqw 4cqw;border-radius:4cqw;text-align:center}
-dialog {border:0;border-radius:22px;padding:12px;max-width:92vw;max-height:94dvh;background:#f6fbff;color:#123e66;text-align:center}
-dialog::backdrop {background:#041c3dbf;backdrop-filter:blur(6px)}
-dialog img {display:block;margin:auto;border-radius:14px;width:auto;height:auto;max-height:69dvh;max-width:80vw}
-dialog p {font-size:13px;margin:14px 0}
-dialog div {display:flex;justify-content:space-evenly;align-items:center;margin-bottom:4px;font-size:15px}
-dialog a,dialog button {padding:10px 20px;border-radius:40px}
-dialog a,#copyUrl {background:#1553a0;color:white}
-#linkBox {width:min(90vw,385px);padding:18px}
-#linkBox input {width:100%;margin:2px 0 16px;font-size:16px;padding:10px;border:1px solid #a4bcd3;border-radius:8px;color:#174376;background:white}
 .active .photo {animation:breathe 13s ease-in-out infinite alternate}
 .story.active .photo {animation:land 1.25s cubic-bezier(.16,.75,.26,1) both,breathe 13s 1.25s ease-in-out infinite alternate}
 @keyframes land {from{transform:scale(1.15) translateY(3%);opacity:.55}to{transform:scale(1);opacity:1}}
@@ -165,7 +187,7 @@ dialog a,#copyUrl {background:#1553a0;color:white}
 .sparks i:nth-child(3n) {clip-path:none;width:1.4cqw;border-radius:50%;background:white;box-shadow:0 0 6px #ffdb7c}
 .invitation {background:#002775;cursor:pointer}
 .invitation .photo {object-position:50% 55%}
-.invitation .shade {background:linear-gradient(transparent 73%,#041d45a1)}
+.invitation .shade {background:linear-gradient(transparent 67%,#03183bd9 92%,#02183e)}
 .letter-copy {position:absolute;top:10.5%;width:100%;text-align:center;text-shadow:0 2px 14px #00125466}
 .letter-year {display:flex;align-items:center;justify-content:center;gap:4cqw;color:#ffe59e;font:italic 13cqw/1.12 Georgia,serif}
 .letter-copy h1 {margin:1.9cqh 0 2cqh;font:600 9cqw/1.22 var(--serif);letter-spacing:.12em;text-indent:.12em}
@@ -176,9 +198,23 @@ dialog a,#copyUrl {background:#1553a0;color:white}
 .active .seal:before,.active .seal:after {animation:ripple 3.1s ease-out infinite}
 .active .seal:after {animation-delay:.5s}
 @keyframes ripple {0%{transform:scale(.8);opacity:0}18%{opacity:.98}74%,100%{transform:scale(2);opacity:0}}
+#opening {width:100%;text-align:center;pointer-events:auto;text-shadow:0 1px 4px #001a42}
+.consent-row,.consent-row label {display:flex;align-items:center;justify-content:center}
+.consent-row {font-size:clamp(12px,3.6cqw,16px)}
+.consent-row label,#readAgreement {min-height:36px;cursor:pointer}
+#consent {
+  appearance:none;flex:none;width:1.2em;height:1.2em;border:1.5px solid white;border-radius:50%;
+  margin:0 .38em 0 0;font:inherit;display:grid;place-items:center;cursor:pointer;background:#06285980
+}
+#consent:checked {background:#497ff3;border-color:#93befc}
+#consent:checked::after {content:"";width:.28em;height:.55em;border:solid white;border-width:0 2px 2px 0;transform:translateY(-.07em) rotate(45deg)}
+#consent:focus-visible {outline:2px solid #ffe384;outline-offset:3px}
+#readAgreement {color:#a6d9ff;font-weight:600;text-shadow:inherit}
+#privacyNote {font-size:clamp(10px,3.04cqw,14px);line-height:1.6;color:#f0f6ff;text-wrap:balance;padding:0 2cqw}
+#book:has(#opening:not([hidden])) #notice {bottom:31%;width:max-content;max-width:92%;z-index:4;background:#092451f5}
 #openReport {
   position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:2cqw;
-  width:55cqw;min-height:44px;padding:1.75cqh 0;margin-bottom:3.5cqh;
+  width:55cqw;min-height:44px;padding:1.75cqh 0;margin:0 auto 1cqh;
   background:linear-gradient(155deg,#fff6d3,#ffd27a);border:1px solid #fff6cb;border-radius:50px;
   font-size:4.5cqw;font-weight:600;letter-spacing:.17em;color:#583400;
   box-shadow:0 6px 26px #00173c52,0 0 20px #ffdf8554;
@@ -192,7 +228,7 @@ dialog a,#copyUrl {background:#1553a0;color:white}
   .letter-copy h1 {font-size:8cqw;margin:1.5cqh 0}
   .letter-copy p {font-size:4cqw}
   .invitation .photo {object-position:50% 56%}
-  .invitation .shade {background:linear-gradient(transparent 18%,#00286155 31%,transparent 42%,transparent 73%,#041637c9)}
+  .invitation .shade {background:linear-gradient(transparent 18%,#00286155 31%,transparent 42%,transparent 66%,#041637ec 91%)}
 }
 
 .active .enter {animation:rise .85s cubic-bezier(.2,.72,.3,1) both;animation-delay:var(--delay, .12s)}
@@ -221,6 +257,7 @@ dialog a,#copyUrl {background:#1553a0;color:white}
   .award h2 {font-size:8.2cqw}
   .award h2 {margin:1cqh auto}
   .award .photo {object-position:50% 36%}
+  .award[data-scene=light] .photo,.award[data-scene=library] .photo {object-position:50% 12%}
   .award .shade {background:linear-gradient(transparent 22%,#03337963 40%,transparent 51%,transparent 77%,#072453c9)}
   .award-copy p {text-shadow:0 1px 4px #042f84}
 }
@@ -240,6 +277,136 @@ dialog a,#copyUrl {background:#1553a0;color:white}
   *,*::before,*::after {animation:none!important;transition:none!important}
 }
 
+/* 吉仔互动版 */
+#brand {
+  margin-right:auto;
+  width:29cqw;
+  height:auto;
+  filter:brightness(0) invert(1) drop-shadow(0 1px 3px #03325c33);
+}
+
+/* 扉页与尾页分别从底部和正文进入，插图留给故事本身。 */
+.quiz-link,.wish-link {
+  display:flex;align-items:center;justify-content:center;gap:.6em;
+  font:600 clamp(13px,3.8cqw,17px)/1.5 var(--serif);
+  letter-spacing:.07em;min-height:42px;
+}
+.quiz-link {
+  position:absolute;inset-inline:0;margin:auto;bottom:calc(var(--foot) + 10cqh);
+  width:max-content;padding:.65em 1.35em;border-radius:30px;
+  background:#073467b8;backdrop-filter:blur(8px);
+  color:#fff9e6;border:1px solid #ffe8afdc;box-shadow:0 3px 14px #072f5940;
+}
+.wish-link {
+  margin:.35cqh auto 0;padding:0 1em;color:#ffe397;
+  text-shadow:0 1px 5px #04265b;
+}
+.quiz-link:after,.wish-link:after {
+  content:"";width:.42em;height:.42em;border:solid currentColor;
+  border-width:1.4px 1.4px 0 0;transform:rotate(45deg);
+}
+.envelope {
+  position:relative;overflow:hidden;width:1.18em;height:.83em;
+  border:1.3px solid currentColor;border-radius:2px;
+}
+.envelope:before {
+  content:"";position:absolute;width:90%;aspect-ratio:1;left:5%;bottom:38%;
+  border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);
+}
+
+/* 弹窗共用封面的信纸、金边和深蓝墨色。 */
+dialog {
+  --ink:#123963;
+  --gold:#a06a23;
+  width:min(87vw,354px);max-height:92dvh;max-width:94vw;
+  padding:24px 22px;border:1px solid #fff4d6;border-radius:18px;
+  background:linear-gradient(150deg,#fffefa,#fff5de);
+  box-shadow:0 18px 60px #02143559,inset 0 0 0 5px #fffcf4,inset 0 0 0 6px #e9cb92;
+  text-align:center;color:var(--ink);overscroll-behavior:contain;
+}
+dialog::backdrop {background:#031c49a1;backdrop-filter:blur(4px)}
+dialog[open] {animation:unseal .3s ease-out}
+@keyframes unseal {from {transform:translateY(12px);opacity:0}}
+dialog h2 {font:700 clamp(20px,5.7vw,24px)/1.45 var(--serif);letter-spacing:.06em}
+dialog p {font-size:14px;line-height:1.7}
+dialog button,dialog a {
+  min-height:44px;padding:10px 15px;font-size:15px;
+  border-radius:26px;display:inline-flex;align-items:center;justify-content:center;
+}
+dialog :focus-visible {outline:2px solid #b67c27;outline-offset:2px}
+#accept,#download,#agree {
+  background:linear-gradient(160deg,#174f8c,#092d64);color:#fff2cf;
+  font-weight:600;letter-spacing:.06em;box-shadow:0 3px 9px #06296424;
+}
+#agreement {width:min(92vw,480px);padding:22px 20px 14px}
+#agreement h2 {font-size:clamp(17px,5vw,21px);letter-spacing:.025em}
+#agreement article {
+  max-height:min(59dvh,550px);overflow-y:auto;overscroll-behavior:contain;
+  margin:12px 0 10px;text-align:left;padding:0 5px 8px;user-select:text;
+}
+#agreement h3 {font-size:16px;margin:14px 0 5px}
+#agreement h3:first-child {margin-top:0}
+#agreement p {font-size:14px;line-height:1.8;margin-bottom:6px}
+#agreement button {padding-inline:22px}
+#posterBox {width:fit-content;padding:14px 14px 17px}
+#poster {display:block;margin:auto;border-radius:10px;max-height:min(69dvh,calc(92dvh - 133px));max-width:80vw}
+#posterBox p {margin:10px 0}
+#posterBox div {display:flex;align-items:center;justify-content:center;gap:12px}
+#posterBox a {padding-inline:22px}
+#jizaiCard {--gutter:clamp(20px,6vw,26px);padding:0 var(--gutter) 28px}
+.letter-sky {
+  height:clamp(82px,15dvh,132px);margin:0 calc(-1 * var(--gutter));
+  background-size:cover;background-position:50% 57%;
+  mask-image:linear-gradient(#000 36%,transparent);
+  -webkit-mask-image:linear-gradient(#000 36%,transparent);
+}
+#dismissCard {
+  position:absolute;top:4px;right:4px;width:44px;padding:0;font:26px/1 system-ui;
+  color:white;text-shadow:0 1px 5px #07295e;
+}
+#dismissCard:focus-visible {outline-color:#fff7d7;outline-offset:-6px}
+.letter-caption {
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:-8px 0 10px;color:var(--gold);font:600 14px/1.55 var(--serif);letter-spacing:.16em;
+}
+.letter-caption .flank {width:15%;background:linear-gradient(90deg,transparent,#bf8b39)}
+.letter-caption .flank:after {width:5px;height:5px;background:#c29448}
+.message {margin-top:8px;white-space:pre-line;color:#455978}
+.answers:not(:empty) {display:flex;gap:7px;margin-top:19px}
+.answers button {
+  flex:1;white-space:nowrap;padding:10px 0;font-size:clamp(12px,3.55vw,15px);
+  background:#fffdf8;border:1px solid #cfb17d;border-radius:9px;
+}
+.answers .correct {color:#fff4d0;background:var(--ink);border-color:var(--ink)}
+.answers .picked:not(.correct) {color:#884c28;background:#ffead3;border-color:#ca8752}
+.answers button:disabled {cursor:default}
+.feedback {margin-top:16px;font-size:14px}
+#accept {width:100%;margin-top:20px}
+.signature {display:flex;justify-content:flex-end;gap:10px;align-items:center;
+  margin-top:5px;font:500 14px/1.5 var(--serif);letter-spacing:.13em;color:var(--gold)}
+.stamp {
+  transform:rotate(8deg);padding:3px;background:#ebcd91;
+  --edge:radial-gradient(circle,#0000 1.45px,#000 1.6px);
+  mask:var(--edge) top -3px left 0 / 6px 6px repeat-x,
+       var(--edge) bottom -3px left 0 / 6px 6px repeat-x,
+       var(--edge) top 0 left -3px / 6px 6px repeat-y,
+       var(--edge) top 0 right -3px / 6px 6px repeat-y,
+       linear-gradient(black,black) center / calc(100% - 6px) calc(100% - 6px) no-repeat;
+}
+.stamp img {
+  display:block;width:42px;height:48px;object-fit:contain;
+  background:linear-gradient(#bfdef5,#fff5d9);border:1px solid #fffbe7;filter:sepia(.15);
+}
+#jizaiCard:has(.signature:not([hidden])) .message {
+  margin:15px 0 0;font:500 clamp(16px,4.65vw,19px)/1.9 var(--serif);letter-spacing:.06em;
+  color:var(--ink);
+}
+@media(max-height:620px) {
+  .letter-sky {height:80px}
+  #jizaiCard {padding-bottom:21px}
+  #accept {margin-top:14px}
+}
+
 </style>
 </head>
 <body>
@@ -247,11 +414,7 @@ dialog a,#copyUrl {background:#1553a0;color:white}
 <main id="book" aria-label="教师年度报告">
   <div id="pages"></div>
   <header>
-    <button id="shareTop" aria-label="分享报告链接" title="分享链接">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M6 10H4v10h16V10h-2"/>
-      </svg>
-    </button>
+    <img id="brand" alt="5G⁺ 高效课堂" hidden>
     <button id="music" aria-label="播放音乐" aria-pressed="false">
       <svg viewBox="0 0 28 28" aria-hidden="true" fill="currentColor">
         <path d="M10 6.7 23 4v14.6h-2V9.2l-9 1.9v9.3h-2Z"/>
@@ -262,7 +425,14 @@ dialog a,#copyUrl {background:#1553a0;color:white}
     </button>
   </header>
   <footer>
-    <button id="openReport"><span></span><i aria-hidden="true"></i></button>
+    <div id="opening">
+      <button id="openReport"><span></span><i aria-hidden="true"></i></button>
+      <div class="consent-row">
+        <label><input id="consent" type="checkbox" autocomplete="off" aria-describedby="privacyNote">同意授权</label>
+        <button id="readAgreement" aria-haspopup="dialog">《年度报告服务及授权协议》</button>
+      </div>
+      <p id="privacyNote"></p>
+    </div>
     <button id="next" hidden>
       <svg viewBox="0 0 32 25" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
         <path d="m6 12 10-8 10 8"/><path d="m6 20 10-8 10 8" opacity=".62"/>
@@ -286,22 +456,39 @@ dialog a,#copyUrl {background:#1553a0;color:white}
   <div id="notice" role="status" hidden></div>
   <div class="sr" aria-live="polite" id="position"></div>
 </main>
-<dialog aria-label="年度称号海报">
+<dialog id="agreement" aria-labelledby="agreementTitle">
+  <h2 id="agreementTitle">年度报告服务及授权协议</h2>
+  <article tabindex="0" aria-labelledby="agreementTitle"></article>
+  <div>
+    <button id="closeAgreement">关闭</button>
+    <button id="agree">同意授权</button>
+  </div>
+</dialog>
+<dialog id="posterBox" aria-label="年度称号海报">
   <img alt="个人年度海报" id="poster">
   <p>长按图片保存，或点击下方下载</p>
   <div><button id="close">关闭</button><a id="download" download>下载海报</a></div>
 </dialog>
-<dialog id="linkBox" aria-label="分享报告链接">
-  <p>复制链接，分享给好友</p>
-  <input id="shareUrl" aria-label="报告链接" readonly>
-  <div><button id="dismiss">关闭</button><button id="copyUrl">复制链接</button></div>
+<dialog id="jizaiCard" aria-labelledby="jizaiTitle">
+  <div class="letter-sky" aria-hidden="true"></div>
+  <button id="dismissCard" aria-label="关闭">×</button>
+  <div class="letter-label"></div>
+  <h2 id="jizaiTitle"></h2>
+  <p class="message"></p>
+  <div class="answers"></div>
+  <p class="feedback" role="status" hidden></p>
+  <div class="signature" hidden>
+    <span>吉仔 敬上</span>
+    <span class="stamp"><img alt=""></span>
+  </div>
+  <button id="accept" hidden></button>
 </dialog>
 <audio id="audio" autoplay loop preload="auto"></audio>
 <script>
 // ① 样例数据。时间按学校当地时间传入，未采集的指标请填 null。
 const report = {
   year: 2026,
-  asOf: "2026-12-28",
+  asOf: "2026-12-20",
   teacher: "林知夏老师",
   firstAt: "2026-01-05 08:10",
   firstClass: "七年级（2）班",
@@ -309,10 +496,15 @@ const report = {
   handouts: 126,
   mostUsed: "《春》",
   useClasses: 4,
+  lateHandoutAt: "2026-11-12 23:48",
+  resourceTotal: 353,
+  resourceCounts: { micro: 48, media: 62, slides: 115, plan: 76, other: 32, tool: 20 },
   activities: 862,
+  quickAnswers: 316,
+  randomPicks: 208,
+  peakActivityDate: "2026-05-19",
+  peakActivities: 12,
   responses: 18642,
-  peakDate: "2026-05-19",
-  peakResponses: 236,
   graded: 3276,
   comments: 512,
   commentMilestone: 500,
@@ -325,7 +517,17 @@ const report = {
   students: 182
 };
 
-// ② 文案。主数字用 {字段}，# 后为单位。每行缺少任何一个引用值就收起该行。
+// 按平台图例顺序展示，未统计的类别传 null，确认为零的类别传 0。
+const resourceTypes = [
+  { key: "micro", label: "微课", color: "#5b8ff9" },
+  { key: "media", label: "影音", color: "#5ad8a6" },
+  { key: "slides", label: "课件", color: "#5d7092" },
+  { key: "plan", label: "教案", color: "#f6bd16" },
+  { key: "other", label: "其他", color: "#7262fd" },
+  { key: "tool", label: "工具", color: "#6dc8ec" }
+];
+
+// ② 主数字用 {字段}，# 后为单位。主数字缺失时，依次尝试 alternatives。
 const copy = {
   brand: "教师年度报告",
   theme: "一路生花",
@@ -344,28 +546,53 @@ const copy = {
     {
       id: "prepare", title: "上课铃响之前",
       metric: "{handouts}#份讲义",
-      lines: ["这一年，您把备课的心思写进了讲义。", "其中，{mostUsed}走进了 {useClasses} 个班的课堂。"]
+      lines: ["{mostUsed}走进了 {useClasses} 个班的课堂。", "这一年，您制作了 {resourceTotal} 个素材资源。"],
+      fallback: "这一年，您把备课的心思写进了讲义。",
+      alternatives: [
+        { metric: "{resourceTotal}#个素材资源", lines: ["这些素材，都是您为课堂亲手制作的。"] }
+      ]
     },
     {
-      id: "interact", title: "当一双双手举起来",
-      metric: "{responses}#次回应",
-      lines: ["这一年，您发起了 {activities} 次课堂互动。", "{peakDate}那堂课，学生回应了 {peakResponses} 次。"]
+      id: "interact", title: "课堂里的你来我往",
+      metric: "{activities}#次课堂互动",
+      lines: ["您发起了 {quickAnswers} 次抢答，随机点名 {randomPicks} 次。", "{peakActivityDate}那堂课，您发起了 {peakActivities} 次互动。"],
+      fallback: "每一次提问，都在等一个新的想法。",
+      alternatives: [
+        { metric: "{quickAnswers}#次抢答", lines: ["您还随机点名了 {randomPicks} 次。"] },
+        { metric: "{randomPicks}#次随机点名", lines: [] }
+      ]
+    },
+    {
+      id: "night", title: "夜深了，灯还亮着",
+      metric: "{lateHandoutAt}",
+      lines: ["您还在为学生制作讲义。", "辛苦了，{teacher}。"]
     },
     {
       id: "grade", title: "那些写在答案旁的话",
       metric: "{graded}#份作业",
       lines: ["您逐份批改，写下了 {comments} 条评语。", "第 {commentMilestone} 条，写于{milestoneDate}。"],
-      fallback: "这一年，您亲手批改了这些作业。"
+      fallback: "这一年，您亲手批改了这些作业。",
+      alternatives: [
+        { metric: "{comments}#条评语", lines: ["第 {commentMilestone} 条，写于{milestoneDate}。"], fallback: "这些话，是您写给学生的回信。" }
+      ]
     },
     {
       id: "support", title: "为每个人，多想一步",
       metric: "{batches}#次个性推送",
-      lines: ["您为 {recipients} 位同学挑选了专属练习。", "同一道难题，也可以有不同的起点。"]
+      lines: ["您为 {recipients} 位同学挑选了专属练习。", "同一道难题，也可以有不同的起点。"],
+      alternatives: [
+        { metric: "{recipients}#位同学", lines: ["收到了您为他们挑选的专属练习。"] }
+      ]
     },
     {
       id: "year", title: "这一年，我们一起走过",
       metric: "{days}#个教学日",
-      lines: ["您在 {classes} 个班，上了 {lessons} 节课。", "{students} 位同学，和您一起写下了这一年。"]
+      lines: ["您在 {classes} 个班，上了 {lessons} 节课。", "{students} 位同学，和您一起写下了这一年。"],
+      alternatives: [
+        { metric: "{lessons}#节课", lines: ["您走进了 {classes} 个班的课堂。", "{students} 位同学，和您一起写下了这一年。"] },
+        { metric: "{students}#位同学", lines: ["他们来自 {classes} 个班。"], fallback: "和您一起写下了这一年。" },
+        { metric: "{classes}#个班", lines: ["这一年，您走进了他们的课堂。"] }
+      ]
     }
   ]
 };
@@ -380,18 +607,55 @@ const honors = [
   { name: "成长陪伴者", art: "balloons", reason: "感谢您，陪孩子们走过这一年。" }
 ];
 
-const offlineShareUrl = "https://noahwei.github.io/teacher-report-2026/";
+// ④ 按称号配图匹配吉仔的赠言。用一句短祝福，方便印在海报上。
+const wishes = {
+  award: "愿您为孩子指的路，沿途开满花。",
+  light: "愿每一次提问，都点亮一双眼睛。",
+  pen: "愿您笔下的温柔，也有人写给您。",
+  library: "愿您翻开的每一页，都藏着新惊喜。",
+  seasons: "愿春天种下的好奇，在四季里生长。",
+  balloons: "愿孩子们越飞越高，您也自在追梦。"
+};
+
+// ⑤ 封面授权协议，统计起止日期随 report 自动更新。
+const agreementSections = [
+  [
+    "一、授权与服务范围",
+    "上海舞集大数据科技集团有限公司（以下简称“我们”）为您提供 5G 高效课堂教师年度报告。您勾选“同意授权”并开启报告后，我们将汇总您在{year}年1月1日至{end}期间的教学记录，生成个人年度回顾、年度称号及可供您保存的海报。您可以选择跳过本服务，照常使用其他教学功能。"
+  ],
+  [
+    "二、使用哪些信息",
+    "我们使用您的教师账号标识、所属学校和教师称呼核对报告归属，按学校当地时间统计授课日期、班级与课题、课次和学生人数，以及讲义名称、制作时间、素材类型和数量。",
+    "报告还会汇总课堂互动、作业批改、评语和个性推送的次数、时间或人数。涉及学生的内容仅展示汇总结果。我们依据已有记录匹配纪念称号，仅供您个人回顾。"
+  ],
+  [
+    "三、本人查看与海报保存",
+    "您的年度报告仅限您本人登录后查看。您可在末页自行保存海报，图片含您的称呼、称号、相关统计或致谢语及祝福。若您将图片转发给他人，收件人也能看到这些内容，请在转发前确认。"
+  ],
+  [
+    "四、保存期限与撤回授权",
+    "本次授权仅在当前页面会话内有效。您可返回信封页取消勾选“同意授权”，或关闭页面结束本次授权。届时我们停止展示报告并清除本次会话生成的报告和海报缓存。撤回前已依法完成的处理仍然有效。",
+    "平台原有教学记录按《5G高效课堂教师端用户隐私政策》及适用规则管理。已保存到您设备的图片由您自行管理和删除。"
+  ],
+  [
+    "五、您的权利与联系方式",
+    "如需查阅、复制、更正或删除相关个人信息，或对统计结果、授权范围有疑问，您可致电 0371-67862286。我们将核实您的身份并依法处理。如处理目的、方式或信息种类发生变化，我们将重新告知并征求您的同意。"
+  ]
+];
+
 </script>
 <script>
-const assets = {"award": "assets/award.webp", "balloons": "assets/balloons.webp", "breeze": "assets/breeze.mp3", "cover": "assets/cover.webp", "first": "assets/first.webp", "grade": "assets/grade.webp", "interact": "assets/interact.webp", "invitation": "assets/invitation.webp", "library": "assets/library.webp", "light": "assets/light.webp", "pen": "assets/pen.webp", "prepare": "assets/prepare.webp", "seasons": "assets/seasons.webp", "support": "assets/support.webp", "title": "assets/title.webp", "year": "assets/year.webp"};
+const assets = {"invitation": "assets/invitation.webp", "cover": "assets/cover.webp", "title": "assets/title.webp", "first": "assets/first.webp", "prepare": "assets/prepare.webp", "interact": "assets/interact.webp?v=2", "night": "assets/night.webp", "grade": "assets/grade.webp", "support": "assets/support.webp", "year": "assets/year.webp", "award": "assets/award.webp", "light": "assets/light.webp", "pen": "assets/pen.webp", "library": "assets/library.webp", "seasons": "assets/seasons.webp", "balloons": "assets/balloons.webp", "breeze": "assets/breeze.mp3", "brand": "assets/brand.webp", "star": "assets/star.webp"};
 const $ = selector => document.querySelector(selector);
 const book = $('#book');
 const pages = $('#pages');
 const music = $('#music');
 const audio = $('#audio');
-const dialog = $('dialog');
-const linkBox = $('#linkBox');
-const inDialog = () => dialog.open || linkBox.open;
+const dialog = $('#posterBox');
+const card = $('#jizaiCard');
+const agreement = $('#agreement');
+const consent = $('#consent');
+const inDialog = () => dialog.open || card.open || agreement.open;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const numberFormat = new Intl.NumberFormat('zh-CN');
 const data = {...report};
@@ -409,17 +673,52 @@ function shortDate(value) {
   const [,month,day] = value.split('-');
   return Number(month) + '月' + Number(day) + '日';
 }
-if (!validDate(data.peakDate)) data.peakDate = null;
+function validTime(value) {
+  return typeof value === 'string' && /^\d{4}-\d\d-\d\d ([01]\d|2[0-3]):[0-5]\d$/.test(value)
+    && validDate(value.slice(0,10));
+}
+function validCount(value) {
+  return Number.isSafeInteger(value) && value >= 0;
+}
+for (const key of ['handouts','useClasses','activities','quickAnswers','randomPicks','responses','peakActivities','graded',
+  'comments','commentMilestone','batches','recipients','days','lessons','classes','students','resourceTotal']) {
+  if (!validCount(data[key])) data[key] = null;
+}
+if (!validTime(data.firstAt)) data.firstAt = null;
+if (validTime(data.lateHandoutAt)) {
+  const hour = Number(data.lateHandoutAt.slice(11,13));
+  if (hour >= 5 && hour < 22) data.lateHandoutAt = null;
+} else {
+  data.lateHandoutAt = null;
+}
+
+// 只有六类都已统计时，才能由分项推算合计。总数与明细冲突时只用总数。
+function collectResources() {
+  const types = resourceTypes.map(type => ({...type, count:data.resourceCounts?.[type.key]}));
+  const known = types.filter(type => validCount(type.count));
+  const sum = known.reduce((total,type) => total + type.count,0);
+  const complete = known.length === types.length;
+  if (complete && data.resourceTotal === null && validCount(sum)) data.resourceTotal = sum;
+  if (data.resourceTotal !== null && (sum > data.resourceTotal || (complete && sum !== data.resourceTotal))) {
+    return { items:[], complete:false };
+  }
+  return { items:known.filter(type => type.count > 0), complete };
+}
+const resources = collectResources();
+if (!validDate(data.peakActivityDate)) data.peakActivityDate = null;
 if (!validDate(data.milestoneDate) || !allowed(data.comments) || data.commentMilestone > data.comments) {
   data.milestoneDate = null;
 }
-if (data.peakResponses > data.responses) data.peakResponses = null;
+if (data.activities !== null && data.quickAnswers + data.randomPicks > data.activities) {
+  data.quickAnswers = null;
+  data.randomPicks = null;
+}
+if (data.peakActivities > data.activities) data.peakActivities = null;
 if (data.useClasses > data.classes && allowed(data.classes)) data.useClasses = null;
-if (typeof data.firstAt !== 'string' || !/^\d{4}-\d\d-\d\d ([01]\d|2[0-3]):[0-5]\d$/.test(data.firstAt)
-    || !validDate(data.firstAt.slice(0,10))) data.firstAt = null;
 data.teacher = data.teacher?.trim() || '老师';
 document.title = copy.theme + ' · ' + data.year + ' ' + copy.brand;
 $('#openReport span').textContent = copy.start;
+$('#brand').src = assets.brand;
 book.setAttribute('aria-label',copy.brand);
 
 function tokenize(template) {
@@ -434,7 +733,7 @@ function tokenize(template) {
     const value = data[field];
     if (!allowed(value)) return [];
     const numeric = typeof value === 'number';
-    const date = field === 'peakDate' || field === 'milestoneDate';
+    const date = field === 'peakActivityDate' || field === 'milestoneDate';
     const text = date ? shortDate(value) : numeric ? numberFormat.format(value) : value;
     result.push({text,numeric});
   }
@@ -443,10 +742,11 @@ function tokenize(template) {
 const fill = template => tokenize(template).map(part => part.text).join('');
 const choices = honors.filter(rule => !rule.field ||
   (allowed(data[rule.field]) && data[rule.field] >= rule.min));
-const honorKey = rule => rule.field || 'general';
-const requested = new URLSearchParams(location.search).get('honor');
-let honor = choices.find(rule => honorKey(rule) === requested) || choices[0];
+let honor = choices[0];
 const awardLabel = data.year + ' 年度称号';
+const gifts = new Set();
+const currentWish = () => wishes[honor.art] || copy.end;
+const closingLine = () => gifts.has(honor.art) ? currentWish() : copy.end;
 function add(parent,tag,cls='',text='') {
   const node = document.createElement(tag);
   node.className = cls;
@@ -482,7 +782,7 @@ function scene(id,label,art=id) {
       + '%;width:' + size + 'cqw;height:' + size*(i%3 ? 1.86 : 1)
       + 'cqw;--speed:' + (7+i%5) + 's;--offset:-' + (i*.78) + 's';
   }
-  if (['invitation','award','grade'].includes(id)) {
+  if (['invitation','award','night','grade'].includes(id)) {
     const sky = add(page,'div','sky');
     for (let i=0;i<25;i++) {
       const star=add(sky,'i');
@@ -525,19 +825,39 @@ function makeCover() {
     lettering.alt = copy.theme;
   } else title.textContent = copy.theme;
   entrance(add(page,'p','greet',fill(copy.greeting)),.76);
+  if (dateOptions.length>1) {
+    const question=entrance(add(page,'button','quiz-link','猜猜第一堂课的日期'),1);
+    question.onclick=quiz;
+  }
 }
-function makeStory(story) {
-  const [main,unit] = story.metric.split('#');
-  const metric = fill(main);
-  if (!metric) return;
-  const page = scene(story.id,story.title);
-  page.classList.add('story');
-  const group = add(page,'div','story-copy');
-  lettering(add(group,'h2'),story.title);
+function showResources(group) {
+  const detail = entrance(add(group,'div','resource-detail'),.82);
+  if (!resources.complete) {
+    add(detail,'div','resource-caption',data.resourceTotal ? '其中包括' : '您制作的部分素材资源');
+  } else if (resources.items.length > 1) {
+    const bar = add(detail,'div','resource-bar');
+    bar.setAttribute('aria-hidden','true');
+    for (const type of resources.items) {
+      const segment = add(bar,'i');
+      segment.style.flexGrow = type.count;
+      segment.style.backgroundColor = type.color;
+    }
+  }
+  const list = add(detail,'ul','resource-list');
+  if (resources.items.some(type => type.count >= 1000)) list.classList.add('wide-counts');
+  for (const type of resources.items) {
+    const item = add(list,'li');
+    add(item,'i').style.backgroundColor = type.color;
+    item.append(type.label);
+    add(item,'b','',numberFormat.format(type.count));
+  }
+}
+function showMetric(group,template) {
+  const [main,unit] = template.split('#');
   const stat = entrance(add(group,'div','stat'),.23);
-  if (story.id === 'first') {
+  if (main === '{firstAt}' || main === '{lateHandoutAt}') {
     stat.classList.add('date');
-    const [date,time] = metric.split(' ');
+    const [date,time] = data[main.slice(1,-1)].split(' ');
     const [,month,day] = date.split('-');
     add(stat,'strong','',Number(month));
     add(stat,'span','','月');
@@ -545,13 +865,33 @@ function makeStory(story) {
     add(stat,'span','','日');
     add(stat,'time','',time);
   } else {
+    const metric = fill(main);
     const counter = add(stat,'strong','',metric);
     counter.dataset.total = metric.replace(/,/g,'');
     add(stat,'span','',unit);
   }
-  let lines = story.lines.map(tokenize).filter(parts => parts.length);
-  if (story.fallback && (!lines.length || (story.id==='first' && lines.length<2))) {
-    lines = [tokenize(story.fallback)];
+}
+function makeStory(story) {
+  const content = [story,...(story.alternatives || [])].find(item => fill(item.metric));
+  const hasTypes = story.id === 'prepare' && resources.items.length > 0;
+  if (!content && !hasTypes) return;
+  const page = scene(story.id,story.title);
+  page.classList.add('story');
+  const group = add(page,'div','story-copy');
+  lettering(add(group,'h2'),story.title);
+  if (content) showMetric(group,content.metric);
+  let lines = (content?.lines || []).map(tokenize).filter(parts => parts.length);
+  if (story.id === 'interact' && content === story && Boolean(data.quickAnswers) !== Boolean(data.randomPicks)) {
+    lines.unshift(tokenize(data.quickAnswers ? '您发起了 {quickAnswers} 次抢答。' : '您随机点名了 {randomPicks} 次。'));
+  }
+  if (story.id === 'year' && content === story && Boolean(data.classes) !== Boolean(data.lessons)) {
+    lines.unshift(tokenize(data.lessons ? '您上了 {lessons} 节课。' : '您走进了 {classes} 个班的课堂。'));
+  }
+  if (story.id === 'first' && lines.length === 1) {
+    lines = [tokenize(allowed(data.firstTopic) ? '第一堂课，您讲的是{firstTopic}。' : '您和{firstClass}的同学们一起迎来了新年的第一堂课。')];
+  }
+  if (content?.fallback && !lines.length) {
+    lines = [tokenize(content.fallback)];
   }
   lines.forEach((parts,index) => {
     const p = entrance(add(group,'p'),.42+.13*index);
@@ -560,7 +900,10 @@ function makeStory(story) {
       else p.append(part.text);
     }
   });
-  if (story.id==='year' && validDate(data.asOf)) add(page,'div','cutoff','截至'+shortDate(data.asOf));
+  if (hasTypes) {
+    page.classList.add('with-resources');
+    showResources(group);
+  }
 }
 function makeAward() {
   const page = scene('award',honor.name,honor.art);
@@ -572,7 +915,12 @@ function makeAward() {
   title.setAttribute('aria-live','polite');
   lettering(title,honor.name);
   entrance(add(group,'p','reason',fill(honor.reason)),.55);
-  entrance(add(group,'p','',copy.end),.7);
+  entrance(add(group,'p','closing-line'),.7);
+  const letter=entrance(add(group,'button','wish-link'),.85);
+  add(letter,'i','envelope');
+  add(letter,'span','','拆开祝福信');
+  letter.onclick=giveWish;
+  updateGift();
   $('#shuffle').hidden=choices.length<2;
 }
 
@@ -596,6 +944,7 @@ function switchHonor() {
   backdrop(page);
   lettering($('.award h2'),honor.name);
   $('.reason').textContent=fill(honor.reason);
+  updateGift();
   if (!reduced.matches) {
     photo.animate([
       {opacity:.2,transform:'scale(1.17)',filter:'brightness(1.5)'},
@@ -628,15 +977,127 @@ function scatter(parent,originY) {
   setTimeout(()=>layer.remove(),1600);
 }
 
+function buildDates() {
+  if (!data.firstAt) return [];
+  const day=data.firstAt.slice(0,10);
+  const start=Date.parse(day+'T00:00:00Z');
+  const options=[day];
+  for(const delta of [-7,7,-14,14,-1,1,-2,2]) {
+    const date=new Date(start+delta*86400000).toISOString().slice(0,10);
+    if (validDate(date)) options.push(date);
+    if (options.length===3) break;
+  }
+  return options.sort();
+}
+const dateOptions=buildDates();
+const accept=$('#accept');
+const feedback=$('.feedback');
+const answers=$('.answers');
+
+const signature=$('.signature');
+$('.stamp img').src=assets.star;
+$('.letter-sky').style.backgroundImage='url("'+assets.award+'")';
+ornament($('.letter-label'),'letter-caption','');
+
+function prepareCard(label,title,text) {
+  $('.letter-caption span').textContent=label;
+  $('#jizaiTitle').textContent=title;
+  $('.message').hidden=false;
+  $('.message').textContent=text;
+  feedback.hidden=true;
+  answers.replaceChildren();
+  accept.hidden=true;
+  signature.hidden=true;
+}
+$('#dismissCard').onclick=()=>card.close();
+
+function quiz() {
+  if (pages.inert || inDialog()) return;
+  const day=data.firstAt.slice(0,10);
+  prepareCard(data.year+' · 课堂回忆','新年的第一堂课','您还记得是哪一天吗？');
+  for (const date of dateOptions) {
+    const option=add(answers,'button','',shortDate(date));
+    option.onclick=()=>{
+      for (const item of answers.children) item.disabled=true;
+      option.classList.add('picked');
+      answers.children[dateOptions.indexOf(day)].classList.add('correct');
+      const next=all[current+1];
+      feedback.textContent=(date===day?'答对了！':'答案是 ')+shortDate(day)+' '+data.firstAt.slice(11)+' 开课。';
+      feedback.hidden=false;
+      $('.message').hidden=true;
+      accept.textContent=next.classList.contains('first')?'重温第一堂课':'继续翻阅';
+      accept.hidden=false;
+      accept.focus();
+      accept.onclick=()=>{
+        card.close();
+        move(current+1);
+      };
+    };
+  }
+  card.showModal();
+}
+
+function updateGift() {
+  $('.closing-line').textContent=closingLine();
+  $('.wish-link').hidden=gifts.has(honor.art);
+}
+
+function giveWish() {
+  if (pages.inert || inDialog()) return;
+  const wish=currentWish().replace('，','，\n');
+  prepareCard(honor.name,'致'+data.teacher,wish);
+  signature.hidden=false;
+  accept.textContent='收下祝福，写进海报';
+  accept.hidden=false;
+  accept.onclick=()=>{
+    gifts.add(honor.art);
+    card.close();
+    updateGift();
+    $('#save').focus({preventScroll:true});
+    if (!reduced.matches) {
+      $('.closing-line').animate([
+        {opacity:0,transform:'translateY(6px)',color:'#ffe294'},
+        {opacity:1,transform:'translateY(0)',color:'#ffe294',offset:.45},
+        {color:'#fffdf3'}
+      ],{duration:1100,easing:'ease-out'});
+    }
+    scatter($('.award'),60);
+  };
+  card.showModal();
+}
+
+
 makeInvitation();
-makeCover();
-copy.stories.forEach(makeStory);
-makeAward();
 const all = Array.from(pages.children);
-const last = all.length-1;
+let last = 0;
+function buildReport() {
+  makeCover();
+  copy.stories.forEach(makeStory);
+  makeAward();
+  all.splice(0,all.length,...pages.children);
+  last = all.length-1;
+}
+function clearReport() {
+  cancelAnimationFrame(animation);
+  pages.replaceChildren(all[0]);
+  all.length = 1;
+  last = 0;
+  gifts.clear();
+  honor = choices[0];
+  remaining = choices.slice(1);
+  $('#poster').removeAttribute('src');
+  $('#download').removeAttribute('href');
+  $('#download').removeAttribute('download');
+  answers.replaceChildren();
+  feedback.textContent = '';
+  $('.message').textContent = '';
+  $('#jizaiTitle').textContent = '';
+  $('.letter-caption span').textContent = '';
+  accept.onclick = null;
+  activate(0);
+}
 let current = 0;
 let animation = 0;
-let busy = false;
 function animateCount(page) {
   cancelAnimationFrame(animation);
   const node = page.querySelector('[data-total]');
@@ -659,12 +1120,13 @@ function activate(index) {
     page.style.transform = 'translateY(' + Math.sign(i-index)*100 + '%)';
   });
   const active=all[index];
+  $('#brand').hidden = index!==0 && index!==last;
   backdrop(active);
   const ink = getComputedStyle(active).getPropertyValue('--ink').trim();
   $('header').style.setProperty('--ink',ink || 'white');
-  $('#openReport').hidden=index!==0;
+  $('#opening').hidden=index!==0;
   $('#next').hidden=index===0 || index===last;
-  $('#actions').hidden = index!==last;
+  $('#actions').hidden = index===0 || index!==last;
   $('#next span').textContent = index===last-1 ? '上滑揭晓年度称号' : index===1 ? copy.swipe : '上滑继续';
   const count = $('#counter');
   count.hidden = index<2 || index===last;
@@ -672,13 +1134,44 @@ function activate(index) {
   add(count,'small','',' / '+String(all.length).padStart(2,'0'));
   $('#position').textContent = '第'+(index+1)+'页，'+active.getAttribute('aria-label');
   animateCount(active);
-  if (index===last) scatter(active,62);
+  if (index && index===last) scatter(active,62);
 }
-function openReportLink() {
-  activate(location.hash==='#award' ? last : 0);
+activate(0);
+const endDate = validDate(data.asOf) ? data.year+'年'+shortDate(data.asOf) : '';
+$('#privacyNote').textContent = endDate
+  ? '数据统计周期截止至'+endDate+'，你的年度数据仅本人可见'
+  : '你的年度数据仅本人可见';
+const article = agreement.querySelector('article');
+for (const [heading,...paragraphs] of agreementSections) {
+  add(article,'h3','',heading);
+  for (const paragraph of paragraphs) {
+    add(article,'p','',paragraph.replace('{year}',data.year).replace('{end}',endDate || '本年度统计截止日'));
+  }
 }
-openReportLink();
-window.addEventListener('hashchange',openReportLink);
+$('#readAgreement').onclick=()=>{
+  $('#notice').hidden=true;
+  $('#agree').hidden=consent.checked;
+  agreement.showModal();
+  article.scrollTop=0;
+};
+$('#closeAgreement').onclick=()=>agreement.close();
+$('#agree').onclick=()=>{
+  consent.checked=true;
+  agreement.close();
+  $('#openReport').focus({preventScroll:true});
+};
+consent.checked=false;
+consent.onchange=()=>{
+  $('#notice').hidden=true;
+  if (!consent.checked && last) clearReport();
+};
+window.addEventListener('pagehide',()=>{
+  consent.checked=false;
+  if (dialog.open) dialog.close();
+  if (card.open) card.close();
+  if (agreement.open) agreement.close();
+  if (last) clearReport();
+});
 
 let musicWanted = true;
 let toastTimer;
@@ -735,7 +1228,16 @@ function shift(node,percent) {
   node.style.transform='translateY('+percent+'%)';
 }
 function move(target) {
-  if (busy || inDialog()) return;
+  if (pages.inert || inDialog()) return;
+  if (!current && target>0) {
+    if (!consent.checked) {
+      notify('请先勾选同意授权');
+      consent.focus({preventScroll:true});
+      return;
+    }
+    $('#notice').hidden=true;
+    if (!last) buildReport();
+  }
   const index=Math.max(0,Math.min(last,target));
   const delta=Math.sign(index-current);
   if (!delta && !drag) return;
@@ -743,7 +1245,7 @@ function move(target) {
   const old=all[current];
   const next=all[index];
   if (current===0 && index===1 && !reduced.matches) {
-    busy=true;
+    pages.inert=true;
     activate(index);
     old.animate([
       {transform:'translateY(0) scale(1)'},
@@ -754,11 +1256,11 @@ function move(target) {
       {clipPath:'circle(91% at 53% 57%)',filter:'brightness(1)'}
     ],{duration:850,easing:'cubic-bezier(.55,.04,.2,1)'});
     scatter(book,57);
-    setTimeout(()=>busy=false,850);
+    setTimeout(()=>pages.inert=false,850);
     return;
   }
   const duration=reduced.matches?0:620;
-  busy=true;
+  pages.inert=true;
   const moving = new Set([old,next]);
   if (drag) {
     if (current>0) moving.add(all[current-1]);
@@ -769,13 +1271,13 @@ function move(target) {
   if (delta) activate(index);
   setTimeout(()=>{
     for (const node of moving) node.style.transition='';
-    busy=false;
+    pages.inert=false;
   },duration);
 }
 book.addEventListener('pointerdown',event=>{
-  if (!current || busy || !event.isPrimary || event.button!==0 || event.target.closest('#actions,header')) return;
+  if (!current || pages.inert || !event.isPrimary || event.button!==0 || event.target.closest('#actions,header')) return;
   drag={id:event.pointerId,start:event.clientY,time:event.timeStamp};
-  (event.target.closest('#next') || book).setPointerCapture(event.pointerId);
+  (event.target.closest('#next,.quiz-link,.wish-link') || book).setPointerCapture(event.pointerId);
 });
 book.addEventListener('pointermove',event=>{
   if (event.pointerId!==drag?.id) return;
@@ -812,8 +1314,8 @@ window.addEventListener('wheel',event=>{
   if (gap>160) move(current+Math.sign(event.deltaY));
 },{passive:true});
 window.addEventListener('keydown',event=>{
-  if (inDialog() || drag || event.target.closest('button') && event.key===' ') return;
-  if (!current && event.key==='Enter' && !event.target.closest('button')) move(1);
+  if (inDialog() || drag || event.target.closest('button,input') && event.key===' ') return;
+  if (!current && event.key==='Enter' && !event.target.closest('button,input')) move(1);
   const step=({'ArrowDown':1,'ArrowUp':-1,'PageDown':1,'PageUp':-1,' ':1})[event.key];
   if (step) {
     event.preventDefault();
@@ -824,8 +1326,9 @@ window.addEventListener('keydown',event=>{
 async function showPoster() {
   const bg=$('.award .photo');
   const chosen=honor;
-  await bg.decode();
-  if (honor!==chosen || current!==last || inDialog()) return;
+  const logo=$('#brand');
+  await Promise.all([bg.decode(),logo.decode()]);
+  if (honor!==chosen || !current || current!==last || inDialog()) return;
   const canvas=document.createElement('canvas');
   canvas.width=1080;
   canvas.height=2040;
@@ -834,6 +1337,16 @@ async function showPoster() {
   const width = bg.naturalWidth*scale;
   const height = bg.naturalHeight*scale;
   ctx.drawImage(bg,(canvas.width-width)/2,(canvas.height-height)/2,width,height);
+  // 用原标识的透明轮廓绘制反白版，保持素材的长宽比。
+  const mark=document.createElement('canvas');
+  mark.width=logo.naturalWidth;
+  mark.height=logo.naturalHeight;
+  const stamp=mark.getContext('2d');
+  stamp.drawImage(logo,0,0);
+  stamp.globalCompositeOperation='source-in';
+  stamp.fillStyle='#fff';
+  stamp.fillRect(0,0,mark.width,mark.height);
+  ctx.drawImage(mark,50,35,263,263*mark.height/mark.width);
   const sky=ctx.createLinearGradient(0,520,0,920);
   sky.addColorStop(0,'rgba(4,17,52,0)');
   sky.addColorStop(.4,'rgba(4,17,52,.24)');
@@ -850,7 +1363,7 @@ async function showPoster() {
   paint('—  '+awardLabel+'  —',314,44,'#ffe4a0');
   paint(honor.name,472,108,'#ffe199',700);
   paint(fill(honor.reason),605,44,'white');
-  paint(copy.end,688,44,'white');
+  paint(closingLine(),688,44,'white');
   const bottom=ctx.createLinearGradient(0,1750,0,2040);
   bottom.addColorStop(0,'rgba(4,26,84,0)');
   bottom.addColorStop(1,'rgba(4,26,84,.88)');
@@ -863,63 +1376,12 @@ async function showPoster() {
   $('#download').download=data.year+'-'+data.teacher+'-'+honor.name+'.jpg';
   dialog.showModal();
 }
-$('#save').onclick=()=>showPoster().catch(()=>notify('生成失败，请重试'));
+function openPoster() {
+  showPoster().catch(()=>notify('海报生成失败，请重试'));
+}
+$('#save').onclick=openPoster;
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=event=>{if (event.target===dialog) dialog.close()};
-
-
-function reportLink() {
-  const base = location.protocol==='file:' ? offlineShareUrl : location.href;
-  const url = new URL(base);
-  url.searchParams.set('honor',honorKey(honor));
-  url.hash = current===last ? 'award' : '';
-  return url.href;
-}
-
-async function copyLink() {
-  const field = $('#shareUrl');
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(field.value);
-      linkBox.close();
-      notify('已复制分享链接');
-      return;
-    } catch {
-      // 部分应用内浏览器只允许复制选中的文本。
-    }
-  }
-  if (!linkBox.open) linkBox.showModal();
-  field.focus();
-  field.select();
-  field.setSelectionRange(0,field.value.length);
-  try {
-    if (document.execCommand('copy')) {
-      linkBox.close();
-      notify('已复制分享链接');
-      return;
-    }
-  } catch {
-    // 保持可选中的链接，允许手动复制。
-  }
-  $('#linkBox p').textContent='长按下方链接，选择“复制”';
-}
-
-async function shareReport() {
-  const url = reportLink();
-  if (navigator.share) {
-    try {
-      await navigator.share({title:document.title,url});
-      return;
-    } catch (error) {
-      if (error.name==='AbortError') return;
-    }
-  }
-  $('#shareUrl').value=url;
-  await copyLink();
-}
-$('#shareTop').onclick=shareReport;
-$('#copyUrl').onclick=copyLink;
-$('#dismiss').onclick=()=>linkBox.close();
 
 </script>
 </body>
