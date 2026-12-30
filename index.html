@@ -449,7 +449,7 @@ dialog :is(button,a):focus-visible {outline:2px solid #b67c27;outline-offset:2px
   <header>
     <img id="brand" alt="5G⁺ 高效课堂" hidden>
     <button id="stylePicker" aria-haspopup="dialog" aria-controls="styleDialog">
-      <span class="portrait" aria-hidden="true"></span>切换风格
+      <span class="portrait" aria-hidden="true"></span>切换
     </button>
     <button id="music" aria-label="播放音乐" aria-pressed="false">
       <svg viewBox="0 0 28 28" aria-hidden="true" fill="currentColor">
@@ -662,6 +662,7 @@ const wishes = {
 };
 
 // ⑤ 封面授权协议，统计起止日期随 report 自动更新。
+const agreementVersion = '2';
 const agreementSections = [
   [
     "一、授权与服务范围",
@@ -678,7 +679,7 @@ const agreementSections = [
   ],
   [
     "四、保存期限与撤回授权",
-    "本次授权仅在当前页面会话内有效。您可返回信封页取消勾选“同意授权”，或关闭页面结束本次授权。届时我们停止展示报告并清除本次会话生成的报告和海报缓存。撤回前已依法完成的处理仍然有效。",
+    "您同意后，本机浏览器会记住本年度报告的授权选择。再次打开时自动勾选。更换浏览器、清除网站数据或协议版本更新后，需重新确认。您可返回信封页取消勾选“同意授权”，撤回授权并清除本机授权记录、报告内页和海报预览。撤回前已依法完成的处理仍然有效。",
     "平台原有教学记录按《5G高效课堂教师端用户隐私政策》及适用规则管理。已保存到您设备的图片由您自行管理和删除。"
   ],
   [
@@ -718,7 +719,7 @@ function refreshStylePicker() {
   for (const option of styleOptions) {
     const selected = option.dataset.style === teacherStyle;
     option.setAttribute('aria-pressed',String(selected));
-    if (selected) stylePicker.setAttribute('aria-label','切换风格，当前为'+option.textContent);
+    if (selected) stylePicker.setAttribute('aria-label','切换，当前为'+option.textContent);
   }
   const portrait = $('.portrait');
   portrait.dataset.teacher = teacherStyle;
@@ -1249,18 +1250,51 @@ $('#readAgreement').onclick=()=>{
   article.scrollTop=0;
 };
 $('#closeAgreement').onclick=()=>agreement.close();
+const consentKey = 'teacher-report-consent:' + JSON.stringify([
+  location.pathname, data.schoolId, data.teacherId ?? data.teacher, data.year
+]);
+function showConsent(accepted) {
+  consent.checked=accepted;
+  $('#agree').hidden=accepted;
+  $('#notice').hidden=true;
+  if (!accepted && last) {
+    if (dialog.open) dialog.close();
+    if (card.open) card.close();
+    if (styleDialog.open) styleDialog.close();
+    drag=null;
+    clearReport();
+  }
+}
+function restoreConsent() {
+  try {
+    showConsent(localStorage.getItem(consentKey)===agreementVersion);
+  } catch {
+    showConsent(false);
+  }
+}
+function saveConsent(accepted) {
+  showConsent(accepted);
+  try {
+    if (accepted) localStorage.setItem(consentKey,agreementVersion);
+    else localStorage.removeItem(consentKey);
+  } catch {
+    // 禁用本地存储的浏览器仍允许本次授权和撤回。
+  }
+}
 $('#agree').onclick=()=>{
-  consent.checked=true;
+  saveConsent(true);
   agreement.close();
   $('#openReport').focus({preventScroll:true});
 };
-consent.checked=false;
-consent.onchange=()=>{
-  $('#notice').hidden=true;
-  if (!consent.checked && last) clearReport();
-};
+consent.onchange=()=>saveConsent(consent.checked);
+restoreConsent();
+window.addEventListener('pageshow',event=>{
+  if (event.persisted) restoreConsent();
+});
+window.addEventListener('storage',event=>{
+  if (event.key===consentKey || event.key===null) restoreConsent();
+});
 window.addEventListener('pagehide',()=>{
-  consent.checked=false;
   if (dialog.open) dialog.close();
   if (card.open) card.close();
   if (agreement.open) agreement.close();
