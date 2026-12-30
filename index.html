@@ -59,8 +59,9 @@ header button,footer button {pointer-events:auto}
 #stylePicker::before {content:"";position:absolute;inset:-7px -4px}
 .portrait {
   width:clamp(21px,5.5cqw,26px);aspect-ratio:1;border-radius:50%;
-  background-size:245%;background-position:22% 37%;background-color:#e1ecf7;
+  background-size:325%;background-position:21.5% 21%;background-color:#e1ecf7;
 }
+.portrait[data-teacher="male"] {background-size:355%;background-position:20% 18%}
 #music {width:clamp(27px,7.15cqw,32px);aspect-ratio:1;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;background:#fff1;position:relative}
 #music:before {content:"";position:absolute;inset:-7px}
 #music svg {width:64%}
@@ -719,7 +720,9 @@ function refreshStylePicker() {
     option.setAttribute('aria-pressed',String(selected));
     if (selected) stylePicker.setAttribute('aria-label','切换风格，当前为'+option.textContent);
   }
-  $('.portrait').style.backgroundImage='url("'+assets['portrait-'+teacherStyle]+'")';
+  const portrait = $('.portrait');
+  portrait.dataset.teacher = teacherStyle;
+  portrait.style.backgroundImage='url("'+assets['portrait-'+teacherStyle]+'")';
 }
 stylePicker.onclick=()=>{
   styleDialog.showModal();
